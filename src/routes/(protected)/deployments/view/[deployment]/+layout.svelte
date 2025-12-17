@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { V1Deployment } from "@kubernetes/client-node";
-    import { Terminal, Folder, Info, ArrowLeft } from "lucide-svelte";
+    import { Terminal, Folder, Info, ArrowLeft, Settings } from "lucide-svelte";
     import type { ComponentType } from "svelte";
     import { page } from '$app/state';
 
@@ -10,7 +10,8 @@
     const tabs: { name: string; icon: ComponentType }[] = [
         { name: "Overview", icon: Info },
         { name: "Terminal", icon: Terminal },
-        { name: "Files", icon: Folder }
+        { name: "Files", icon: Folder },
+        { name: "Settings", icon: Settings }
     ];
 
     let activeTab = $derived.by(() => {
@@ -26,7 +27,7 @@
     });
 </script>
 
-<div class="flex flex-col h-dvh w-dvw">
+<div class="flex flex-col h-full min-h-dvh w-dvw">
     <div class="flex flex-row w-full h-full p-4">
         <div class="flex flex-col w-80 h-full p-4 gap-4">
             <div class="flex flex-col gap-1">

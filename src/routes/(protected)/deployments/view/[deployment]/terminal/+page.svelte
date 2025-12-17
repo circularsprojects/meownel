@@ -68,17 +68,13 @@
 	}
 
 	function onData(data: string) {
-		console.log('onData()', data);
+		// console.log('onData()', data);
         ws.send(data);
-	}
-
-	function onKey(data: { key: string; domEvent: KeyboardEvent }) {
-		console.log('onKey()', data);
 	}
 </script>
 
 <div class="relative border border-zinc-900 p-1 w-full h-full">
-    <Xterm bind:terminal {options} {onLoad} {onData} {onKey} class="h-full" />
+    <Xterm bind:terminal {options} {onLoad} {onData} class="h-full" />
     {#if wsErrorShown()}
     <div class="absolute flex h-full w-full top-0 left-0 bg-zinc-900/50 items-center justify-center">
         <div class="flex flex-col gap-4 items-center">

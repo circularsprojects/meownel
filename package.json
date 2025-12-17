@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
+		"ws": "tsx ./src/lib/websocketServer.ts",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -48,6 +49,7 @@
 		"svelte-sonner": "^1.0.6",
 		"tailwindcss-animate": "^1.0.7",
 		"tailwindcss-radix-colors": "^2.1.0",
+		"tsx": "^4.21.0",
 		"ws": "^8.18.3",
 		"yargs": "^18.0.0"
 	}

@@ -41,7 +41,8 @@
         terminal?.loadAddon(searchAddon);
 
         fetchLogs(pods[0].metadata?.name!, deployment.metadata?.name, 250).then(async (logs) => {
-            terminal?.write(logs);
+            const normalizedLogs = logs.replace(/\r?\n/g, '\r\n');
+            terminal?.write(normalizedLogs);
         });
 
         ws.onopen = () => {

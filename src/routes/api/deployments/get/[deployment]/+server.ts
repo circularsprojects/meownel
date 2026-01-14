@@ -1,4 +1,4 @@
-import { auth } from "$lib/auth";
+import { auth } from "$lib/auth/session";
 import { getDeployment } from "$lib/kubernetes";
 import { error, json } from "@sveltejs/kit";
 

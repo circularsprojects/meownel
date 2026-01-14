@@ -9,10 +9,15 @@ import { fromNodeHeaders } from 'better-auth/node';
 const server = createServer();
 const wss = new WebSocketServer({ server, path: '/terminal' });
 
+console.log(process.env.POSTGRES_URL);
+
 const auth = betterAuth({
     database: new Pool({
         connectionString: process.env.POSTGRES_URL,
-    })
+    }),
+    emailAndPassword: {
+        enabled: true
+    }
 });
 
 wss.on('connection', async (ws: WebSocket, req) => {
@@ -23,7 +28,12 @@ wss.on('connection', async (ws: WebSocket, req) => {
     }).catch(err => {
         console.error("Error getting session:", err);
         return null;
-    });
+    }).then(session => {
+        if (session) {
+            console.log("Websocket connection authorized for user:", session.user.email);
+        }
+        return session;
+    })
     if (!session) {
         console.log("Websocket connection unauthorized, closing");
         ws.close(1008, 'Unauthorized');

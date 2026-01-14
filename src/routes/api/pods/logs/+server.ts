@@ -1,4 +1,4 @@
-import { auth } from "$lib/auth";
+import { auth } from "$lib/auth/session";
 import { getPodLogs } from "$lib/kubernetes";
 import { error, json, text } from "@sveltejs/kit";
 
